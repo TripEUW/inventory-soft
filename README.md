@@ -104,6 +104,21 @@ sudo systemctl daemon-reload && sudo systemctl enable --now inventory-soft
 
 El servidor crea las tablas que falten al arrancar, así que el script SQL y el arranque son idempotentes.
 
+
+## Docker (Linux o Windows con Docker Desktop)
+
+```bash
+cp .env.example .env        # ajusta DB_PASSWORD / ADMIN_PASS si quieres
+docker compose up -d --build
+```
+
+- La base de datos se crea sola (volumen `db_data`) con el script de `db/`.
+- La app queda en `http://localhost:3300`; el puerto 443 se publica para cuando actives SSL en Configuración.
+- Variables: `APP_PORT`, `HTTPS_PORT`, `DB_PASSWORD`, `DB_ROOT_PASSWORD`, `ADMIN_PASS`.
+- Datos persistentes de la app (configuración, `data/db.json`): volumen `app_data`.
+
+Sin Docker, los requisitos previos son los de las secciones anteriores (Node 20+, MariaDB 10.6+ y el script `db/crear_bd_mariadb.sql`).
+
 ## Uso
 
 - **Usuarios**: crear, editar (nombre, correo, rol, activo), cambiar contraseña y eliminar. Contraseñas con scrypt.
