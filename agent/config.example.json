@@ -1,0 +1,6 @@
+{
+  "servidor": "http://localhost:3300",
+  "token": "ocs_PEGA_AQUI_EL_TOKEN",
+  "grupo": "Administración",
+  "intervalo_min": 60
+}
