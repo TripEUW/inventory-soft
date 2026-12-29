@@ -1,0 +1,22 @@
+{
+  "name": "inventory-soft",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Inventory-soft · inventario de equipos y software (OCS Inventory compatible)",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "build": "vite build",
+    "dev": "vite"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "ldapts": "^9.3.11",
+    "mysql2": "^3.27.0",
+    "vue": "^3.5.48"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.1.2",
+    "vite": "^8.4.6"
+  }
+}
