@@ -1,0 +1,45 @@
+services:
+  db:
+    image: mariadb:11
+    container_name: inventory-soft-db
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: "${DB_ROOT_PASSWORD:-root_change_me}"
+      MARIADB_DATABASE: inventoryDB
+      MARIADB_USER: inventory
+      MARIADB_PASSWORD: "${DB_PASSWORD:-JuVCx#K8GkkuZt4-iW#F9q#B4}"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./db/crear_bd_mariadb.sql:/docker-entrypoint-initdb.d/01-crear_bd.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  app:
+    build: .
+    container_name: inventory-soft-app
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: "3300"
+      OCSWEB_DB_HOST: db
+      OCSWEB_DB_PORT: "3306"
+      OCSWEB_DB_USER: inventory
+      OCSWEB_DB_PASS: "${DB_PASSWORD:-JuVCx#K8GkkuZt4-iW#F9q#B4}"
+      OCSWEB_DB_NAME: inventoryDB
+      OCSWEB_ADMIN_PASS: "${ADMIN_PASS:-admin}"
+    ports:
+      - "${APP_PORT:-3300}:3300"
+      - "${HTTPS_PORT:-443}:443"
+    volumes:
+      - app_data:/app/data
+
+volumes:
+  db_data:
+  app_data:
