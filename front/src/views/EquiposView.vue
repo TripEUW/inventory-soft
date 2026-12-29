@@ -54,11 +54,11 @@ async function guardaGrupo() {
       <thead>
         <tr>
           <th>{{ t('equipos') }}</th><th>{{ t('sistema') }}</th><th>{{ t('grupo') }}</th><th>{{ t('ip') }}</th>
-          <th>{{ t('usuario_col') }}</th><th class="num">{{ t('software') }}</th><th>{{ t('ultima_conexion') }}</th><th></th>
+          <th>{{ t('usuario_col') }}</th><th class="num">{{ t('software') }}</th><th>{{ t('ultima_conexion') }}</th>
         </tr>
       </thead>
       <tbody>
-        <tr v-for="m in rows" :key="m.id">
+        <tr v-for="m in rows" :key="m.id" class="clic" @click="ver(m.id)" :title="t('ver')">
           <td><strong>{{ m.nombre }}</strong><div class="muted small">{{ m.fabricante }} {{ m.modelo }}</div></td>
           <td>{{ m.so || '—' }}<div class="muted small">{{ m.so_version }}</div></td>
           <td><span v-if="m.grupo" class="chip accent">{{ m.grupo }}</span><span v-else class="muted">—</span></td>
@@ -66,18 +66,19 @@ async function guardaGrupo() {
           <td>{{ m.usuario || '—' }}</td>
           <td class="num">{{ m.num_software }}</td>
           <td class="small muted">{{ fmt(m.ultima_conexion) }}</td>
-          <td><button class="btn sm" @click="ver(m.id)">{{ t('ver') }}</button></td>
         </tr>
       </tbody>
     </table>
   </div>
 
   <div v-if="detalle" class="modal" @click.self="detalle = null">
-    <div class="box">
+    <div class="box ancho">
       <div class="row" style="justify-content: space-between; margin-bottom: 16px">
         <h3 style="font-size: 16px">{{ detalle.nombre }}</h3>
         <button class="btn ghost" @click="detalle = null">✕</button>
       </div>
+      <div class="mbody">
+      <div class="mcol">
       <dl class="kv">
         <dt>{{ t('sistema') }}</dt><dd>{{ detalle.so || '—' }} {{ detalle.so_version }}</dd>
         <dt>{{ t('arquitectura') }}</dt><dd>{{ detalle.arquitectura || '—' }}</dd>
@@ -99,21 +100,24 @@ async function guardaGrupo() {
         </select>
         <button class="btn primary" @click="guardaGrupo">{{ t('guardar') }}</button>
       </div>
+      </div>
 
-      <h3 style="margin: 24px 0 8px">{{ t('sw_instalado') }} ({{ detalle.software.length }})</h3>
-      <div style="max-height: 240px; overflow: auto; border: 1px solid var(--line); border-radius: 8px">
+      <div class="mcol">
+      <h3 style="margin: 0 0 8px">{{ t('sw_instalado') }} ({{ detalle.software.length }})</h3>
+      <div style="max-height: 46vh; overflow: auto; border: 1px solid var(--line); border-radius: 8px">
         <table>
+          <thead><tr><th>{{ t('nombre') }}</th><th>{{ t('version') }}</th><th>{{ t('fabricante') }}</th></tr></thead>
           <tbody>
             <tr v-for="s in detalle.software" :key="s.id">
               <td>{{ s.nombre }}</td><td class="muted small">{{ s.version }}</td><td class="muted small">{{ s.fabricante }}</td>
             </tr>
-            <tr v-if="!detalle.software.length"><td class="muted">{{ t('sin_sw') }}</td></tr>
+            <tr v-if="!detalle.software.length"><td class="muted" colspan="3">{{ t('sin_sw') }}</td></tr>
           </tbody>
         </table>
       </div>
 
-      <h3 style="margin: 24px 0 8px">{{ t('ordenes_m') }} ({{ detalle.ordenes.length }})</h3>
-      <div style="max-height: 180px; overflow: auto; border: 1px solid var(--line); border-radius: 8px">
+      <h3 style="margin: 20px 0 8px">{{ t('ordenes_m') }} ({{ detalle.ordenes.length }})</h3>
+      <div style="max-height: 28vh; overflow: auto; border: 1px solid var(--line); border-radius: 8px">
         <table>
           <tbody>
             <tr v-for="o in detalle.ordenes" :key="o.id">
@@ -124,6 +128,8 @@ async function guardaGrupo() {
             <tr v-if="!detalle.ordenes.length"><td class="muted">{{ t('sin_ordenes') }}</td></tr>
           </tbody>
         </table>
+      </div>
+      </div>
       </div>
     </div>
   </div>
