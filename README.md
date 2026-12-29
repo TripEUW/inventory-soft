@@ -164,7 +164,9 @@ Abre la consola en `http://localhost:3300` e inicia sesión. También puedes abr
 
 # 4. Guía de uso de la consola
 
-El menú lateral tiene: **Resumen, Equipos, Software, Grupos, Reglas, CVEs, Órdenes, Usuarios, Configuración**.
+El menú lateral tiene: **Resumen, Equipos, Software, Grupos, Reglas, CVEs, Colas, Usuarios, Configuración**.
+
+> **Colas** es la cola de acciones: las órdenes pendientes que ejecutarán los agentes en su próxima conexión (antes llamada «Órdenes»).
 
 ## 4.1 Resumen
 
@@ -203,9 +205,9 @@ Tarjetas con el número de equipos, software distinto, grupos, reglas activas, �
   - **Actualizar**: pide la versión objetivo (vacío = última) y ordena actualizar en todos los equipos afectados.
 - Las órdenes generadas quedan en **Órdenes** y las ejecutan los agentes en su siguiente conexión.
 
-## 4.7 Órdenes
+## 4.7 Colas
 
-Listado de todas las órdenes (pendiente / ejecutada / fallida) con equipo, acción, software, motivo y fecha. Las ejecuta el agente cliente y el resultado se registra aquí.
+Cola de acciones: listado de todas las órdenes (pendiente / ejecutada / fallida) con equipo, acción, software, motivo y fecha. Las ejecuta el agente cliente y el resultado se registra aquí.
 
 ## 4.8 Usuarios
 
@@ -254,7 +256,7 @@ El agente envía SO, hardware, red, usuario, grupo y software instalado (registr
 | GET/POST/PATCH/DELETE | `/api/admin/reglas` | Bearer | Reglas |
 | GET/POST/DELETE | `/api/admin/grupos`, `/api/admin/base` | Bearer | Grupos y software base |
 | GET/POST | `/api/admin/cves`, `/api/admin/cves/sincronizar`, `/api/admin/cves/:id/mitigar` | Bearer | CVEs y mitigación |
-| GET/POST | `/api/admin/ordenes` | Bearer | Órdenes |
+| GET/POST | `/api/admin/ordenes` | Bearer | Cola de acciones (órdenes) |
 | GET/POST/PUT/DELETE | `/api/admin/usuarios` | Bearer | Usuarios |
 | GET/PUT | `/api/admin/config` | Bearer | Idioma, modo de acceso, AD, SSL, token |
 | GET/POST/PATCH/DELETE | `/api/admin/tokens` | Bearer | Tokens de cliente |
