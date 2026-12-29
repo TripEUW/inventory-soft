@@ -4,15 +4,16 @@
 -- Uso (como root o un usuario con permisos):
 --   mysql -u root -p < db/crear_bd_mariadb.sql
 --
--- Crea la base de datos `ocsweb`, el usuario `ocs` y todas las tablas.
--- Cambia la contraseña 'CAMBIA_ESTA_CLAVE' antes de ejecutarlo en producción.
+-- Crea la base de datos `inventoryDB`, el usuario `inventory` y todas las tablas.
+-- La contraseña es la que corresponda al entorno; este script usa una de ejemplo.
 -- ---------------------------------------------------------------------------
 
-CREATE DATABASE IF NOT EXISTS `ocsweb` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE `ocsweb`;
+CREATE DATABASE IF NOT EXISTS `inventoryDB` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE `inventoryDB`;
 
-CREATE USER IF NOT EXISTS 'ocs'@'%' IDENTIFIED BY 'CAMBIA_ESTA_CLAVE';
-GRANT SELECT, INSERT, UPDATE, DELETE ON `ocsweb`.* TO 'ocs'@'%';
+CREATE USER IF NOT EXISTS 'inventory'@'%' IDENTIFIED BY 'JuVCx#K8GkkuZt4-iW#F9q#B4';
+ALTER USER 'inventory'@'%' IDENTIFIED BY 'JuVCx#K8GkkuZt4-iW#F9q#B4';
+GRANT SELECT, INSERT, UPDATE, DELETE ON `inventoryDB`.* TO 'inventory'@'%';
 FLUSH PRIVILEGES;
 
 -- Usuarios de acceso a la consola
