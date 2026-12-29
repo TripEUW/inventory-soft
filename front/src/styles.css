@@ -138,8 +138,55 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 @media (max-width: 900px) { .modal .box.ancho .mbody { grid-template-columns: 1fr; } }
 tr.clic { cursor: pointer; }
 tr.clic:hover td { background: var(--hover, rgba(16, 24, 40, .035)); }
-.modal .box.ancho dl.kv { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
-@media (max-width: 900px) { .modal .box.ancho { width: 100%; padding: 20px; } .modal .box.ancho dl.kv { grid-template-columns: 1fr; } }
+.modal .box.ancho dl.kv { grid-template-columns: 1fr; column-gap: 0; }
+@media (max-width: 900px) { .modal .box.ancho { width: 100%; padding: 20px; } }
+
+/* --- Ficha de equipo (modal grande) --- */
+.eq-cell { display: flex; align-items: center; gap: 10px; }
+.so-ico { width: 30px; height: 30px; flex: 0 0 30px; border-radius: 8px; display: grid; place-items: center; font-size: 16px; background: var(--surface-2); border: 1px solid var(--line); }
+.so-ico.win { background: #e8f1fd; border-color: #c3d5fb; }
+.so-ico.srv { background: #eef0f4; border-color: #d5dae2; }
+.so-ico.linux { background: #fdf3e3; border-color: #f0d9a8; }
+.so-ico.mac { background: #f1f1f3; border-color: #dcdce2; }
+
+.eq-det { display: flex; flex-direction: column; }
+.eq-head { display: flex; align-items: center; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--line); margin-bottom: 22px; }
+.eq-avatar { width: 64px; height: 64px; flex: 0 0 64px; border-radius: 16px; display: grid; place-items: center; background: linear-gradient(150deg, #eef3fc, #dfe8fa); border: 1px solid #c9d8f6; }
+.eq-avatar-ico { font-size: 32px; line-height: 1; }
+.eq-avatar.win { background: linear-gradient(150deg, #e8f1fd, #d3e3fc); }
+.eq-avatar.srv { background: linear-gradient(150deg, #eef0f4, #dfe3ea); }
+.eq-avatar.linux { background: linear-gradient(150deg, #fdf6e9, #f6e6c8); }
+.eq-avatar.mac { background: linear-gradient(150deg, #f4f4f6, #e6e6ea); }
+.eq-head-txt { flex: 1; min-width: 0; }
+.eq-title { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+.eq-title h3 { font-size: 20px; margin: 0; letter-spacing: -.2px; }
+.eq-close { flex: 0 0 auto; }
+
+.sec-tit { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 0 0 10px; display: flex; align-items: center; gap: 8px; font-weight: 700; }
+.sec-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.sec-row .sec-tit { margin: 0; }
+.sw-buscar { width: 200px; padding: 6px 10px; font-size: 12px; }
+
+.eq-kv { display: grid; grid-template-columns: minmax(120px, max-content) 1fr; gap: 8px 16px; font-size: 13.5px; }
+.eq-kv dt { color: var(--muted); white-space: nowrap; }
+.eq-kv dd { margin: 0; word-break: break-word; }
+/* en pantallas anchas, dos parejas etiqueta/valor por fila */
+@media (min-width: 1200px) {
+  .eq-kv { grid-template-columns: minmax(120px, max-content) minmax(0, 1fr) minmax(120px, max-content) minmax(0, 1fr); gap: 8px 20px; }
+  .eq-kv dt, .eq-kv dd { min-width: 0; }
+}
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+
+.eq-grupo { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 20px; padding-top: 16px; border-top: 1px dashed var(--line); }
+.eq-grupo label { font-size: 13px; color: var(--muted); margin: 0; white-space: nowrap; }
+/* Select ajustado al texto, no a todo el ancho */
+.sel-ajuste { width: auto; max-width: 240px; min-width: 0; padding: 6px 26px 6px 10px; font-size: 13px; flex: 0 0 auto; }
+
+.tabla-scroll { max-height: 44vh; overflow: auto; border: 1px solid var(--line); border-radius: 10px; }
+.tabla-scroll.corta { max-height: 24vh; }
+.tabla-scroll table { font-size: 13px; }
+.tabla-scroll thead th { position: sticky; top: 0; z-index: 1; }
+.sw-tabla td:first-child { font-weight: 500; }
 
 /* Menú contextual */
 .ctx { position: fixed; z-index: 80; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 8px; padding: 4px; box-shadow: 0 10px 30px rgba(16, 24, 40, .18); min-width: 220px; }
