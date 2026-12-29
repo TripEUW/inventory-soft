@@ -39,7 +39,7 @@ export const TEXTOS = {
     base_todos: 'El software base se instala en todos los equipos; cada equipo recibe además el de su grupo.',
     sin_grupos: 'Crea un grupo para asignar software específico', sin_asignar: 'Sin software asignado',
     si: 'Sí', no: 'No', lectura: 'Lectura', admin: 'Administrador', copiado: 'Copiado al portapapeles',
-    version_objetivo: 'Versión objetivo (vacío = última)', sin_datos: 'Sin datos', total: 'Total',
+    version_objetivo: 'Versión objetivo (vacío = última)', sin_datos: 'Sin datos', total: 'Total', disco: 'disco',
   },
   en: {
     app: 'Inventory-soft', subtitulo: 'Hardware and software inventory', login: 'Administration console',
@@ -78,7 +78,7 @@ export const TEXTOS = {
     base_todos: 'Base software is installed on every computer; each computer also receives its group software.',
     sin_grupos: 'Create a group to assign specific software', sin_asignar: 'No software assigned',
     si: 'Yes', no: 'No', lectura: 'Read-only', admin: 'Administrator', copiado: 'Copied to clipboard',
-    version_objetivo: 'Target version (empty = latest)', sin_datos: 'No data', total: 'Total',
+    version_objetivo: 'Target version (empty = latest)', sin_datos: 'No data', total: 'Total', disco: 'disk',
   },
 };
 
