@@ -1,6 +1,6 @@
 // Capa de base de datos (MariaDB/MySQL con mysql2/promise).
 // La conexión se configura con variables de entorno o con data/db.json:
-//   { "host":"localhost", "port":3306, "user":"ocs", "password":"...", "database":"ocsweb" }
+//   { "host":"localhost", "port":3306, "user":"inventory", "password":"...", "database":"inventoryDB" }
 const path = require('path');
 const fs = require('fs');
 const mysql = require('mysql2/promise');
@@ -15,9 +15,9 @@ function leerConfig() {
   return {
     host: process.env.OCSWEB_DB_HOST || cfg.host || '127.0.0.1',
     port: Number(process.env.OCSWEB_DB_PORT || cfg.port || 3306),
-    user: process.env.OCSWEB_DB_USER || cfg.user || 'root',
+    user: process.env.OCSWEB_DB_USER || cfg.user || 'inventory',
     password: process.env.OCSWEB_DB_PASS || cfg.password || '',
-    database: process.env.OCSWEB_DB_NAME || cfg.database || 'ocsweb',
+    database: process.env.OCSWEB_DB_NAME || cfg.database || 'inventoryDB',
   };
 }
 
