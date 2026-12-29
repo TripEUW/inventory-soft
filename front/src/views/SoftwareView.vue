@@ -40,7 +40,11 @@ function abreCtx(ev, nombre, v) {
   ctx.value = { x, y, nombre, version: v.version, id: v.id };
 }
 function cierraCtx() { ctx.value = null; }
-onMounted(() => { window.addEventListener('click', cierraCtx); window.addEventListener('scroll', cierraCtx, true); });
+onMounted(() => {
+  window.addEventListener('click', cierraCtx);
+  window.addEventListener('scroll', cierraCtx, true);
+  window.addEventListener('keydown', (e) => { if (e.key === 'Escape') cierraCtx(); });
+});
 
 async function promocionar() {
   const c = ctx.value;
