@@ -36,7 +36,7 @@ sudo mysql < db/crear_bd_mariadb.sql
 # 4. Aplicación
 npm ci
 npm run build
-OCSWEB_DB_HOST=127.0.0.1 OCSWEB_DB_USER=ocs OCSWEB_DB_PASS=CAMBIA_ESTA_CLAVE OCSWEB_ADMIN_PASS=miclave npm start
+OCSWEB_DB_HOST=127.0.0.1 OCSWEB_DB_USER=inventory OCSWEB_DB_PASS='JuVCx#K8GkkuZt4-iW#F9q#B4' OCSWEB_ADMIN_PASS=miclave npm start
 ```
 
 Servicio systemd (`/etc/systemd/system/inventory-soft.service`):
@@ -51,8 +51,8 @@ WorkingDirectory=/opt/inventory-soft
 Environment=NODE_ENV=production
 Environment=PORT=3300
 Environment=OCSWEB_DB_HOST=127.0.0.1
-Environment=OCSWEB_DB_USER=ocs
-Environment=OCSWEB_DB_PASS=CAMBIA_ESTA_CLAVE
+Environment=OCSWEB_DB_USER=inventory
+Environment=OCSWEB_DB_PASS=JuVCx#K8GkkuZt4-iW#F9q#B4
 Environment=OCSWEB_ADMIN_PASS=miclave
 ExecStart=/usr/bin/node server/index.js
 Restart=always
@@ -80,7 +80,7 @@ sudo systemctl daemon-reload && sudo systemctl enable --now inventory-soft
    ```powershell
    npm ci
    npm run build
-   $env:OCSWEB_DB_USER="ocs"; $env:OCSWEB_DB_PASS="CAMBIA_ESTA_CLAVE"; $env:OCSWEB_ADMIN_PASS="miclave"
+   $env:OCSWEB_DB_USER="inventory"; $env:OCSWEB_DB_PASS="JuVCx#K8GkkuZt4-iW#F9q#B4"; $env:OCSWEB_ADMIN_PASS="miclave"
    npm start
    ```
 5. Para que arranque con el equipo, crear una tarea programada (Programador de tareas → Al iniciar el sistema → `node C:\inventory-soft\server\index.js`) o usar `pm2` + `pm2-installer`.
@@ -93,7 +93,7 @@ sudo systemctl daemon-reload && sudo systemctl enable --now inventory-soft
 `data/db.json` (se crea la carpeta `data/`) o variables de entorno:
 
 ```json
-{ "host": "127.0.0.1", "port": 3306, "user": "ocs", "password": "CAMBIA_ESTA_CLAVE", "database": "ocsweb" }
+{ "host": "127.0.0.1", "port": 3306, "user": "inventory", "password": "JuVCx#K8GkkuZt4-iW#F9q#B4", "database": "inventoryDB" }
 ```
 
 | Variable | Uso |
